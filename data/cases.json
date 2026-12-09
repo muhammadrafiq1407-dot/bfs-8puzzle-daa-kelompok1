@@ -1,0 +1,107 @@
+{
+  "dataset_version": "1.0.0",
+  "goal_state": [1, 2, 3, 4, 5, 6, 7, 8, 0],
+  "move_order": ["UP", "DOWN", "LEFT", "RIGHT"],
+  "description": "Dataset kasus pengujian dan eksperimen BFS untuk 8-Puzzle (3x3) Kelompok 1 UAS DAA.",
+  "cases": [
+    {
+      "id": "C00_GOAL",
+      "name": "Sudah Goal (0 Langkah)",
+      "state": [1, 2, 3, 4, 5, 6, 7, 8, 0],
+      "purpose": "Kasus batas ketika state awal sudah sama dengan goal; memeriksa bahwa goal ditemukan pada dequeue pertama tanpa ekspansi.",
+      "expected_status": "SOLVED",
+      "expected_solution_length": 0,
+      "optimality_proof": "State awal identik dengan state goal, sehingga 0 perpindahan sudah mencapai tujuan dan tidak mungkin kurang dari 0.",
+      "category": "wajib",
+      "benchmark_default": true
+    },
+    {
+      "id": "C01_STEP1",
+      "name": "Satu Langkah (1 Langkah)",
+      "state": [1, 2, 3, 4, 5, 6, 7, 0, 8],
+      "purpose": "Memverifikasi pencarian paling sederhana dengan tepat satu perpindahan ruang kosong ke kanan (RIGHT).",
+      "expected_status": "SOLVED",
+      "expected_solution_length": 1,
+      "optimality_proof": "Jarak Manhattan total bernilai 1 (hanya ubin 8 bergeser 1 kolom dari posisi goal), sehingga panjang minimum minimal 1; gerakan RIGHT mencapai goal dalam 1 langkah.",
+      "category": "wajib",
+      "benchmark_default": true
+    },
+    {
+      "id": "C02_STEP2",
+      "name": "Dua Langkah — Contoh Utama (2 Langkah)",
+      "state": [1, 2, 3, 4, 5, 6, 0, 7, 8],
+      "purpose": "Kasus acuan utama untuk memverifikasi konsistensi metrik BFS (discovered=14, checked=7, expanded=6, generated=18, max_frontier=8) pada CLI, GUI, simulasi, dan solver.",
+      "expected_status": "SOLVED",
+      "expected_solution_length": 2,
+      "optimality_proof": "Jarak Manhattan total bernilai 2 (ubin 7 dan 8 masing-masing berjarak 1 dari posisi goal), sehingga panjang minimum minimal 2; urutan RIGHT, RIGHT mencapai goal dalam 2 langkah.",
+      "category": "wajib",
+      "benchmark_default": true
+    },
+    {
+      "id": "C03_STEP4",
+      "name": "Empat Langkah (4 Langkah)",
+      "state": [1, 2, 3, 5, 0, 6, 4, 7, 8],
+      "purpose": "Menguji percabangan dari ruang kosong di posisi tengah (4 tetangga) dan rekonstruksi solusi 4 langkah (LEFT, DOWN, RIGHT, RIGHT).",
+      "expected_status": "SOLVED",
+      "expected_solution_length": 4,
+      "optimality_proof": "Batas bawah jarak Manhattan bernilai 4: ubin 4 berjarak 1 (dari (2,0) ke (1,0)), ubin 5 berjarak 1 (dari (1,0) ke (1,1)), ubin 7 berjarak 1 (dari (2,1) ke (2,0)), dan ubin 8 berjarak 1 (dari (2,2) ke (2,1)). Karena setiap langkah legal hanya mengurangi total jarak Manhattan paling banyak 1, setiap solusi membutuhkan minimal 4 langkah. Urutan LEFT, DOWN, RIGHT, RIGHT mencapai goal dalam 4 langkah sehingga terbukti optimal secara independen.",
+      "category": "wajib",
+      "benchmark_default": true
+    },
+    {
+      "id": "C04_STEP8",
+      "name": "Menengah A (8 Langkah)",
+      "state": [2, 3, 6, 1, 5, 8, 4, 7, 0],
+      "purpose": "Mengamati pertumbuhan frontier dan state unik pada kedalaman 8 untuk demonstrasi dan pengukuran waktu/memori.",
+      "expected_status": "SOLVED",
+      "expected_solution_length": 8,
+      "optimality_proof": "Batas bawah jarak Manhattan bernilai tepat 8 (ubin 1:1, 2:1, 3:1, 4:1, 5:0, 6:1, 7:1, 8:2) dan terdapat urutan legal 8 langkah menuju goal, sehingga panjang minimum terbukti 8 secara independen.",
+      "category": "benchmark",
+      "benchmark_default": true
+    },
+    {
+      "id": "C05_STEP12",
+      "name": "Menengah B — Acak Terkendali (12 Langkah)",
+      "state": [4, 2, 0, 5, 1, 6, 7, 3, 8],
+      "purpose": "Kasus benchmark kedalaman 12 yang dibangkitkan dengan pengacakan ber-seed (seed=20261223, 14 langkah acak tanpa balik langsung dari goal) untuk menunjukkan pertumbuhan ruang keadaan.",
+      "expected_status": "SOLVED",
+      "expected_solution_length": 12,
+      "optimality_proof": "Dibangkitkan dari goal dengan seed=20261223 menggunakan 14 langkah acak. Jumlah langkah acak (14) BUKAN kedalaman optimal; panjang optimal 12 diketahui secara pasti melalui pencarian menyeluruh BFS pada graf berbobot seragam 1 (batas bawah Manhattan=8).",
+      "category": "benchmark",
+      "benchmark_default": true
+    },
+    {
+      "id": "C06_STEP16",
+      "name": "Dalam — Acak Terkendali (16 Langkah)",
+      "state": [2, 5, 1, 6, 7, 3, 0, 4, 8],
+      "purpose": "Kasus benchmark kedalaman 16 (seed=20261223, 32 langkah acak dari goal) untuk memperlihatkan lonjakan frontier dan alokasi memori Python secara jelas pada pengukuran formal.",
+      "expected_status": "SOLVED",
+      "expected_solution_length": 16,
+      "optimality_proof": "Dibangkitkan dari goal dengan seed=20261223 menggunakan 32 langkah acak. Jumlah langkah acak (32) BUKAN kedalaman optimal; panjang optimal 16 diketahui melalui pencarian menyeluruh BFS pada graf berbobot seragam 1 (batas bawah Manhattan=12).",
+      "category": "benchmark",
+      "benchmark_default": true
+    },
+    {
+      "id": "C07_UNSOLVABLE",
+      "name": "Tidak Dapat Diselesaikan (Inversi Ganjil)",
+      "state": [1, 2, 3, 4, 5, 6, 8, 7, 0],
+      "purpose": "Menguji deteksi unsolvable sebelum BFS melalui penghitungan inversi ganjil (inversi=1: pasangan (8,7)). BFS tidak boleh dijalankan.",
+      "expected_status": "UNSOLVABLE",
+      "expected_solution_length": null,
+      "optimality_proof": "Jumlah inversi tanpa angka 0 adalah 1 (ganjil). Pada papan 3x3 dengan goal berinversi 0 (genap), setiap perpindahan legal mempertahankan paritas inversi, sehingga goal tidak mungkin dicapai.",
+      "category": "wajib",
+      "benchmark_default": false
+    },
+    {
+      "id": "C08_INVALID_DUP",
+      "name": "Contoh Input Salah (Angka Duplikat)",
+      "state": [1, 2, 3, 4, 5, 6, 7, 7, 0],
+      "purpose": "Contoh siap pakai untuk mendemonstrasikan validasi input sebelum BFS (angka 7 muncul dua kali, angka 8 hilang).",
+      "expected_status": "INVALID_INPUT",
+      "expected_solution_length": null,
+      "optimality_proof": "State bukan permutasi valid dari 0..8 sehingga ditolak sebelum pencarian.",
+      "category": "validasi",
+      "benchmark_default": false
+    }
+  ]
+}

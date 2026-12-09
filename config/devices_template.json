@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "keterangan": "Template spesifikasi perangkat pengujian kelompok 1. Jangan mengarang spesifikasi. Isi dari perangkat nyata saat pengujian lintas perangkat dilaksanakan.",
+  "kelompok": {
+    "nama": "Kelompok 1",
+    "mata_kuliah": "Desain dan Analisis Algoritma",
+    "algoritma": "Breadth-First Search (BFS)",
+    "masalah": "8-Puzzle (3x3)",
+    "anggota": [
+      "Fatimah Azzahra",
+      "Rafli Putra Armansyah",
+      "M. Ronald Albert",
+      "Muhammad Rafiq Al-ghifari",
+      "Shelfia Rahmadani"
+    ]
+  },
+  "devices": [
+    {
+      "device_id": "LOCAL_DEV",
+      "peran": "Lingkungan pengembangan awal (BUKAN perangkat anggota L1-L4 atau A1)",
+      "jenis": "Lingkungan Pengembangan",
+      "pemilik": "BELUM_DITETAPKAN",
+      "os": "DIISI_OTOMATIS_SAAT_UJI_LOKAL",
+      "cpu": "ISI_DARI_PERANGKAT_NYATA",
+      "ram_gb": "ISI_DARI_PERANGKAT_NYATA",
+      "python_version": "DIISI_OTOMATIS_SAAT_UJI_LOKAL",
+      "catatan": "Digunakan hanya untuk verifikasi lokal Tahap 3."
+    },
+    {
+      "device_id": "L1",
+      "peran": "Perangkat pengujian akhir - Laptop 1",
+      "jenis": "Laptop",
+      "pemilik": "ISI_NAMA_ANGGOTA",
+      "os": "ISI_DARI_PERANGKAT_NYATA",
+      "cpu": "ISI_DARI_PERANGKAT_NYATA",
+      "ram_gb": "ISI_DARI_PERANGKAT_NYATA",
+      "python_version": "ISI_DARI_PERANGKAT_NYATA",
+      "catatan": "Belum diuji pada Tahap 3."
+    },
+    {
+      "device_id": "L2",
+      "peran": "Perangkat pengujian akhir - Laptop 2",
+      "jenis": "Laptop",
+      "pemilik": "ISI_NAMA_ANGGOTA",
+      "os": "ISI_DARI_PERANGKAT_NYATA",
+      "cpu": "ISI_DARI_PERANGKAT_NYATA",
+      "ram_gb": "ISI_DARI_PERANGKAT_NYATA",
+      "python_version": "ISI_DARI_PERANGKAT_NYATA",
+      "catatan": "Belum diuji pada Tahap 3."
+    },
+    {
+      "device_id": "L3",
+      "peran": "Perangkat pengujian akhir - Laptop 3",
+      "jenis": "Laptop",
+      "pemilik": "ISI_NAMA_ANGGOTA",
+      "os": "ISI_DARI_PERANGKAT_NYATA",
+      "cpu": "ISI_DARI_PERANGKAT_NYATA",
+      "ram_gb": "ISI_DARI_PERANGKAT_NYATA",
+      "python_version": "ISI_DARI_PERANGKAT_NYATA",
+      "catatan": "Belum diuji pada Tahap 3."
+    },
+    {
+      "device_id": "L4",
+      "peran": "Perangkat pengujian akhir - Laptop 4",
+      "jenis": "Laptop",
+      "pemilik": "ISI_NAMA_ANGGOTA",
+      "os": "ISI_DARI_PERANGKAT_NYATA",
+      "cpu": "ISI_DARI_PERANGKAT_NYATA",
+      "ram_gb": "ISI_DARI_PERANGKAT_NYATA",
+      "python_version": "ISI_DARI_PERANGKAT_NYATA",
+      "catatan": "Belum diuji pada Tahap 3."
+    },
+    {
+      "device_id": "A1",
+      "peran": "Perangkat pengujian akhir - Android (CLI via Termux)",
+      "jenis": "Android",
+      "pemilik": "ISI_NAMA_ANGGOTA",
+      "os": "ISI_DARI_PERANGKAT_NYATA",
+      "cpu": "ISI_DARI_PERANGKAT_NYATA",
+      "ram_gb": "ISI_DARI_PERANGKAT_NYATA",
+      "python_version": "ISI_DARI_PERANGKAT_NYATA",
+      "catatan": "Dijalankan melalui CLI pada Termux; belum diuji pada Tahap 3."
+    }
+  ]
+}

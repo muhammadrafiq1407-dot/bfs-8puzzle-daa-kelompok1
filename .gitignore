@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Hasil eksperimen lokal sementara (folder tetap dipertahankan lewat .gitkeep)
+results/*.csv
+!results/.gitkeep
+
+# Arsip ZIP hasil kemas
+*.zip

@@ -1,0 +1,24 @@
+{
+  "config_version": "tahap3-v1.0-dev",
+  "is_temporary_dev_default": true,
+  "dev_default_note": "Konfigurasi default pengembangan sementara untuk pengujian lokal (LOCAL_DEV). Kunci nilai final yang sama sebelum pengujian akhir pada L1, L2, L3, L4, dan A1.",
+  "default_device_id": "LOCAL_DEV",
+  "goal_state": [1, 2, 3, 4, 5, 6, 7, 8, 0],
+  "move_order": ["UP", "DOWN", "LEFT", "RIGHT"],
+  "limits": {
+    "max_seconds": 30.0,
+    "max_states": 200000
+  },
+  "benchmark": {
+    "warmup_runs": 2,
+    "time_runs": 5,
+    "memory_runs": 3,
+    "isolated_worker": true,
+    "memory_evaluation_budget_mib": 256.0,
+    "memory_budget_note": "Anggaran evaluasi memori untuk menafsirkan puncak alokasi Python (tracemalloc), BUKAN batas RAM keras sistem operasi."
+  },
+  "simulation": {
+    "max_recorded_steps": 500,
+    "frontier_preview_limit": 8
+  }
+}
