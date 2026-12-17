@@ -14,7 +14,7 @@ import tkinter as tk
 from typing import Callable, Optional, Sequence, Tuple
 
 from domain.puzzle import BOARD_SIZE, GOAL_STATE
-from ui.gui.theme import COLORS, get_fonts
+from ui.gui.theme import COLORS, TILE_PALETTE, get_fonts
 
 TileClickCallback = Callable[[int], None]
 
@@ -129,16 +129,25 @@ class PuzzleBoardCanvas(tk.Canvas):
         if is_goal_highlight:
             fill = COLORS["tile_goal_bg"]
             outline = COLORS["tile_goal_border"]
-            width = 2
+            width = 3
         elif highlight_tile is not None and value == highlight_tile:
             fill = COLORS["tile_highlight_bg"]
             outline = COLORS["tile_highlight_border"]
             width = 3
         else:
-            fill = COLORS["tile_bg"]
-            outline = COLORS["tile_border"]
+            fill, outline = TILE_PALETTE.get(value, (COLORS["tile_bg"], COLORS["tile_border"]))
             width = 2
 
+        # Bayangan tipis di bawah ubin agar tampak berdimensi
+        shadow_offset = 2 if self.compact else 3
+        self.create_rectangle(
+            x1 + shadow_offset,
+            y1 + shadow_offset,
+            x2 + shadow_offset,
+            y2 + shadow_offset,
+            fill=COLORS["tile_shadow"],
+            outline="",
+        )
         self.create_rectangle(
             x1,
             y1,
@@ -194,8 +203,8 @@ class PuzzleBoardCanvas(tk.Canvas):
         *,
         highlight_tile: Optional[int] = None,
         is_goal_highlight: bool = False,
-        frames: int = 6,
-        frame_delay_ms: int = 18,
+        frames: int = 12,
+        frame_delay_ms: int = 14,
     ) -> None:
         """Menganimasikan luncuran ubin yang bertukar tempat dengan kotak kosong."""
         self.cancel_animation()
@@ -241,9 +250,9 @@ class PuzzleBoardCanvas(tk.Canvas):
                 )
                 return
 
-            # Kurva smooth ease-out ringan: 1 - (1 - t)^2
+            # Kurva smooth ease-out kubik: 1 - (1 - t)^3
             t = step / float(frames)
-            eased = 1.0 - ((1.0 - t) * (1.0 - t))
+            eased = 1.0 - ((1.0 - t) ** 3)
 
             self.delete("all")
             for idx, val in enumerate(next_tup):

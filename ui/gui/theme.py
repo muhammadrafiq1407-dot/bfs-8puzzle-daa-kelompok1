@@ -7,37 +7,50 @@ import tkinter as tk
 from tkinter import ttk
 from typing import Dict, Tuple
 
-# Palet warna akademik terang dan lembut
+# Palet warna modern, cerah, dan ramah mata
 COLORS: Dict[str, str] = {
-    "bg_app": "#F4F7FB",
+    "bg_app": "#EEF2FF",
     "bg_card": "#FFFFFF",
-    "bg_subtle": "#EAF0F7",
-    "border": "#D5E0EC",
-    "text_primary": "#16324F",
-    "text_secondary": "#4A6580",
-    "text_muted": "#6B8299",
-    "accent_primary": "#1E6091",
-    "accent_primary_hover": "#164A70",
-    "accent_teal": "#0F766E",
-    "accent_teal_hover": "#0B5B55",
-    "status_ok_fg": "#156A3B",
+    "bg_subtle": "#E0E7FF",
+    "border": "#C7D2FE",
+    "text_primary": "#1E1B4B",
+    "text_secondary": "#4338CA",
+    "text_muted": "#6366F1",
+    "accent_primary": "#4F46E5",
+    "accent_primary_hover": "#3730A3",
+    "accent_teal": "#0D9488",
+    "accent_teal_hover": "#0F766E",
+    "status_ok_fg": "#15803D",
     "status_ok_bg": "#DCFCE7",
-    "status_warn_fg": "#9A5B06",
+    "status_warn_fg": "#B45309",
     "status_warn_bg": "#FEF3C7",
-    "status_err_fg": "#B42318",
-    "status_err_bg": "#FEE4E2",
-    "status_info_fg": "#1E40AF",
+    "status_err_fg": "#B91C1C",
+    "status_err_bg": "#FEE2E2",
+    "status_info_fg": "#1D4ED8",
     "status_info_bg": "#DBEAFE",
     "tile_bg": "#FFFFFF",
-    "tile_border": "#B8CAE0",
-    "tile_text": "#16324F",
-    "tile_highlight_bg": "#DBEAFE",
-    "tile_highlight_border": "#1E6091",
-    "tile_goal_bg": "#ECFDF5",
-    "tile_goal_border": "#15803D",
-    "blank_bg": "#E6EEF7",
-    "blank_border": "#9FB5CE",
-    "blank_text": "#6B8299",
+    "tile_border": "#A5B4FC",
+    "tile_text": "#1E1B4B",
+    "tile_shadow": "#C7D2FE",
+    "tile_highlight_bg": "#FEF08A",
+    "tile_highlight_border": "#D97706",
+    "tile_goal_bg": "#BBF7D0",
+    "tile_goal_border": "#16A34A",
+    "blank_bg": "#E0E7FF",
+    "blank_border": "#818CF8",
+    "blank_text": "#4F46E5",
+}
+
+# Warna unik untuk masing-masing ubin 1..8 agar papan lebih hidup & mudah dibedakan
+TILE_PALETTE: Dict[int, Tuple[str, str]] = {
+    1: ("#DBEAFE", "#3B82F6"),  # Biru cerah
+    2: ("#FCE7F3", "#EC4899"),  # Merah muda
+    3: ("#FEF3C7", "#F59E0B"),  # Kuning emas
+    4: ("#D1FAE5", "#10B981"),  # Hijau zamrud
+    5: ("#EDE9FE", "#8B5CF6"),  # Ungu lembut
+    6: ("#FFEDD5", "#F97316"),  # Oranye hangat
+    7: ("#CFFAFE", "#06B6D4"),  # Cyan segar
+    8: ("#FEE2E2", "#EF4444"),  # Merah koral
 }
 
 

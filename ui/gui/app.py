@@ -128,24 +128,31 @@ class BFSDesktopApp:
 
         ttk.Label(
             header,
-            text="Laboratorium BFS — 8-Puzzle",
+            text="🧩 Puzzle 8-Angka Pintar (BFS) — Kelompok 1",
             style="Title.TLabel",
         ).grid(row=0, column=0, sticky="w")
         ttk.Label(
             header,
             text=(
-                "Desain dan Analisis Algoritma | Kelompok 1 | "
-                "Satu implementasi BFS bersama untuk CLI, GUI, simulasi, dan pengukuran formal"
+                "Alur Cepat:  ① Pilih Kasus / Susun Papan  ➜  ② Klik 'Cari Solusi BFS'  ➜  ③ Putar Animasi Langkah"
             ),
             style="Subtitle.TLabel",
-        ).grid(row=1, column=0, sticky="w")
+        ).grid(row=1, column=0, sticky="w", pady=(2, 0))
 
         self.header_status_var = tk.StringVar(value="Siap menjalankan eksperimen.")
         ttk.Label(
             header,
             textvariable=self.header_status_var,
             style="Subtitle.TLabel",
-        ).grid(row=0, column=1, rowspan=2, sticky="e")
+        ).grid(row=0, column=1, rowspan=2, sticky="e", padx=(0, 12))
+
+        self.btn_close_gui = ttk.Button(
+            header,
+            text="Tutup GUI",
+            style="Danger.TButton",
+            command=self._on_close,
+        )
+        self.btn_close_gui.grid(row=0, column=2, rowspan=2, sticky="e")
 
         # Notebook navigasi 4 tab
         self.notebook = ttk.Notebook(outer)
@@ -188,7 +195,9 @@ class BFSDesktopApp:
             row=1, column=0, sticky="w"
         )
         self.case_combo_var = tk.StringVar()
-        case_labels = [f"{c.id} — {c.name}" for c in self._cases]
+        case_labels = [f"{c.id} — {c.name}" for c in self._cases] + [
+            "MANUAL — Buat Soal Sendiri (Input Custom)"
+        ]
         self.case_combo = ttk.Combobox(
             left_card,
             textvariable=self.case_combo_var,
@@ -1079,6 +1088,27 @@ class BFSDesktopApp:
         idx = self.case_combo.current()
         if 0 <= idx < len(self._cases):
             self._apply_case(self._cases[idx])
+        elif idx == len(self._cases):
+            self._activate_manual_input_mode()
+
+    def _activate_manual_input_mode(self) -> None:
+        """Mengaktifkan mode input manual agar pengguna dapat menyusun soal sendiri."""
+        self._syncing_input = True
+        try:
+            for var in self.grid_vars:
+                var.set("")
+            self.text_state_var.set("")
+            self._current_case_id = "MANUAL"
+        finally:
+            self._syncing_input = False
+        self._clear_solve_result_for_input_change()
+        self.validation_label.configure(
+            text="Mode input manual: isi 9 angka (0-8) pada grid 3x3 atau kolom teks di bawah.",
+            bg=COLORS["bg_subtle"],
+            fg=COLORS["text_secondary"],
+        )
+        self.header_status_var.set("Mode input manual aktif.")
+        self.grid_entries[0].focus_set()
 
     def _on_grid_edited(self) -> None:
         if self._syncing_input:
@@ -1088,6 +1118,7 @@ class BFSDesktopApp:
             tokens = [v.get().strip() for v in self.grid_vars]
             self.text_state_var.set(" ".join(tokens))
             self._current_case_id = "MANUAL"
+            self.case_combo.current(len(self._cases))
         finally:
             self._syncing_input = False
         self._clear_solve_result_for_input_change()
@@ -1108,6 +1139,7 @@ class BFSDesktopApp:
             for idx in range(9):
                 self.grid_vars[idx].set(parts[idx] if idx < len(parts) else "")
             self._current_case_id = "MANUAL"
+            self.case_combo.current(len(self._cases))
         finally:
             self._syncing_input = False
         self._clear_solve_result_for_input_change()
