@@ -203,8 +203,8 @@ def main() -> int:
     required_ids = [f"C{i:02d}_" for i in range(9)]
     ordered_ids = list(cases)
     correctness_ids = ["C00_GOAL", "C01_STEP1", "C02_STEP2", "C03_STEP4",
-                       "C04_STEP8", "C05_STEP12", "C06_STEP16",
-                       "C07_UNSOLVABLE", "C08_INVALID_DUP"]
+                    "C04_STEP8", "C05_STEP12", "C06_STEP16",
+                    "C07_UNSOLVABLE", "C08_INVALID_DUP"]
     benchmark_ids = correctness_ids[:7]
     missing = [cid for cid in correctness_ids if cid not in cases]
     if missing:
@@ -278,7 +278,7 @@ def main() -> int:
             for rep, result in enumerate(case_report.results, 1):
                 row = _base_row(meta, session_id, config_version, "TIME_BENCHMARK", case, report.run_id)
                 row.update(measurement_type="TIME", repetition_no=rep, warmup_runs=WARMUPS,
-                           max_seconds="NA", max_states="NA")
+                        max_seconds="NA", max_states="NA")
                 _apply_result(row, result)
                 row["elapsed_ns"] = _safe_value(result.metrics.elapsed_ns)
                 row["elapsed_ms"] = _safe_value(result.metrics.elapsed_ms)
@@ -347,8 +347,8 @@ def main() -> int:
     for scenario_id, max_seconds, max_states in scenarios:
         row = _base_row(meta, session_id, config_version, "CONSTRAINT_ANALYSIS", case)
         row.update(scenario_id=scenario_id, measurement_type="CONSTRAINT",
-                   max_seconds=max_seconds if max_seconds is not None else "NA",
-                   max_states=max_states if max_states is not None else "NA")
+                max_seconds=max_seconds if max_seconds is not None else "NA",
+                max_states=max_states if max_states is not None else "NA")
         try:
             limits = SearchLimits(max_seconds=max_seconds, max_states=max_states)
             result = solver.solve(case.state, limits=limits, case_id=case.id, measurement_mode="constraint")
