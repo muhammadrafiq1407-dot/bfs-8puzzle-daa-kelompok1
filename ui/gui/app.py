@@ -43,6 +43,7 @@ from services.application import ApplicationService
 from services.experiment import ExperimentSuiteReport, PuzzleCase
 from services.measurement import MODE_MEMORY, MODE_TIME
 from ui.gui.board import PuzzleBoardCanvas
+from ui.gui.complexity_tab import ComplexityTab
 from ui.gui.theme import COLORS, apply_ttk_theme, get_fonts
 from ui.gui.tree_tab import BFSTreeTab
 
@@ -164,12 +165,19 @@ class BFSDesktopApp:
         self.tab_bench = ttk.Frame(self.notebook, style="App.TFrame", padding=10)
         self.tab_guide = ttk.Frame(self.notebook, style="App.TFrame", padding=10)
         self.tab_tree = BFSTreeTab(self.notebook, fonts=self.fonts)
+        self.tab_complexity = ComplexityTab(
+            self.notebook,
+            service=self.service,
+            fonts=self.fonts,
+            get_active_board=lambda: (self.text_state_var.get(), self._last_result),
+        )
 
         self.notebook.add(self.tab_solve, text="  1. Selesaikan Puzzle  ")
         self.notebook.add(self.tab_sim, text="  2. Cara Kerja BFS (Simulasi)  ")
         self.notebook.add(self.tab_bench, text="  3. Uji Waktu & Memori (UAS)  ")
         self.notebook.add(self.tab_guide, text="  4. Panduan Mudah  ")
         self.notebook.add(self.tab_tree, text="  5. Pohon Pencarian BFS (FIFO)  ")
+        self.notebook.add(self.tab_complexity, text="  6. Kompleksitas Teoritis  ")
         self.notebook.bind("<<NotebookTabChanged>>", self._on_notebook_tab_changed)
 
         self._build_solve_tab()
@@ -178,10 +186,13 @@ class BFSDesktopApp:
         self._build_guide_tab()
 
     def _on_notebook_tab_changed(self, _event: Any = None) -> None:
-        if str(self.notebook.select()) == str(self.tab_tree):
+        selected = str(self.notebook.select())
+        if selected == str(self.tab_tree):
             val = self.service.parse_and_validate_text(self.text_state_var.get())
             if val.is_valid and val.state is not None:
                 self.tab_tree.set_start_state(val.state)
+        elif selected == str(self.tab_complexity):
+            self.tab_complexity.sync_from_main_tab(silent=True)
 
     # ------------------------------------------------------------------
     # TAB 1: PENYELESAIAN
